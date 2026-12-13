@@ -97,14 +97,22 @@ export default function MobileMenu({
             )}
           </nav>
 
+          {/* ADDED LOGIN / SIGNUP BUTTONS FOR MOBILE */}
           {!isLoggedIn && (
-            <div className="p-6 mt-auto border-t border-border-subtle bg-background-elevated">
+            <div className="p-6 mt-auto border-t border-border-subtle bg-background-elevated flex flex-col gap-3">
+              <Link
+                href="/login"
+                onClick={() => setOpen(false)}
+                className="block text-center rounded-full border border-accent-lime/40 text-foreground font-semibold py-4 hover:bg-accent-lime/10 transition"
+              >
+                Log In
+              </Link>
               <Link
                 href="/signup"
                 onClick={() => setOpen(false)}
                 className="block text-center rounded-full bg-accent-lime text-background font-semibold py-4"
               >
-                Start free trial
+                Join Now
               </Link>
             </div>
           )}

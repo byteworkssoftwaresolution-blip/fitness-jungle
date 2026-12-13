@@ -18,8 +18,9 @@ export default function ApplyForm() {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  const whatsappNumber = "919876543210";
-  const whatsappMsg = encodeURIComponent(`Hi Fitness Jungle, I'm ${session?.user?.name || 'interested'}. I want to apply for the ${planParam} membership. My phone is ${phone}.`);
+  // Fixed Number and removed "My phone is..."
+  const whatsappNumber = "918950081878";
+  const whatsappMsg = encodeURIComponent(`Hi Fitness Jungle, I'm ${session?.user?.name || 'interested'}. I want to apply for the ${planParam} membership.`);
   const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMsg}`;
 
   async function handleSubmit(e: React.FormEvent) {
@@ -103,7 +104,7 @@ export default function ApplyForm() {
           </div>
 
           <button disabled={loading} className="w-full rounded-full bg-accent-lime text-background font-semibold py-3.5 hover:bg-accent-lime-soft transition disabled:opacity-50 mt-4">
-            {loading ? "Sending..." : "Submit Application"}
+            {loading ? "Sending..." : "Submit Request"}
           </button>
         </form>
 
