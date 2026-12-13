@@ -15,7 +15,6 @@ export default function HomePage() {
       <div className="grain-overlay" aria-hidden />
 
       <section className="relative h-[92svh] min-h-[600px] w-full overflow-hidden bg-black">
-        {/* Added preload="none" and poster to make the site load instantly */}
         <video autoPlay loop muted playsInline preload="none" poster={GYM_FALLBACK} className="absolute inset-0 w-full h-full object-cover opacity-60">
           <source src="/videos/hero-video.mp4" type="video/mp4" />
         </video>
@@ -86,7 +85,6 @@ export default function HomePage() {
           </Reveal>
           <Reveal variant="right" delay={150}>
             <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden group bg-background-elevated border border-border-subtle">
-              {/* Added preload="none" for the chalk video */}
               <video autoPlay loop muted playsInline preload="none" className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700">
                 <source src="/videos/chalk-video.mp4" type="video/mp4" />
               </video>
@@ -131,7 +129,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* PRICING */}
       <section id="pricing" className="px-4 md:px-14 py-16 md:py-32 bg-background-elevated">
         <div className="max-w-7xl mx-auto">
           <Reveal>
@@ -171,7 +168,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* GALLERY */}
       <GallerySection />
     </main>
   );
