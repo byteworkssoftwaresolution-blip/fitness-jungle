@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 export default function GallerySection() {
+  // Restoring your original images from the public folder
   const images = [
     "/images/gym-interior.png",
     "/images/turf.png",
@@ -14,7 +15,7 @@ export default function GallerySection() {
   ];
 
   return (
-    <section className="px-4 md:px-14 py-16 md:py-32 bg-background-elevated">
+    <section id="gallery" className="px-4 md:px-14 py-16 md:py-32 bg-background-elevated">
       <div className="max-w-7xl mx-auto">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
@@ -42,7 +43,7 @@ export default function GallerySection() {
                 fill 
                 sizes="(max-width: 768px) 50vw, 33vw" 
                 className="object-cover transition-transform duration-700 group-hover:scale-110" 
-                quality={75}
+                quality={80}
               />
             </motion.div>
           ))}
