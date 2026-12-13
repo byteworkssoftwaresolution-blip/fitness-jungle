@@ -15,7 +15,8 @@ export default function HomePage() {
       <div className="grain-overlay" aria-hidden />
 
       <section className="relative h-[92svh] min-h-[600px] w-full overflow-hidden bg-black">
-        <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-60">
+        {/* Added preload="none" and poster to make the site load instantly */}
+        <video autoPlay loop muted playsInline preload="none" poster={GYM_FALLBACK} className="absolute inset-0 w-full h-full object-cover opacity-60">
           <source src="/videos/hero-video.mp4" type="video/mp4" />
         </video>
         
@@ -85,9 +86,9 @@ export default function HomePage() {
           </Reveal>
           <Reveal variant="right" delay={150}>
             <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden group bg-background-elevated border border-border-subtle">
-              <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700">
+              {/* Added preload="none" for the chalk video */}
+              <video autoPlay loop muted playsInline preload="none" className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700">
                 <source src="/videos/chalk-video.mp4" type="video/mp4" />
-                <Image src={GYM_FALLBACK} alt="Weight room" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
               </video>
             </div>
           </Reveal>
@@ -100,7 +101,7 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 md:gap-16 items-center">
           <Reveal variant="left">
             <div className="relative w-full aspect-[4/5] rounded-3xl overflow-hidden bg-background-elevated border border-border-subtle group cursor-pointer">
-              <Image src={CAFE_IMG} alt="Café" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-1000 group-hover:scale-110" />
+              <Image src={CAFE_IMG} alt="Café" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-1000 group-hover:scale-110" quality={80} />
             </div>
           </Reveal>
           <Reveal variant="right">
@@ -113,7 +114,7 @@ export default function HomePage() {
             </p>
             
             <div className="mt-6 md:mt-10 relative w-full aspect-[4/3] md:aspect-[16/9] rounded-3xl overflow-hidden group bg-background-elevated border border-border-subtle cursor-pointer">
-              <Image src={FOOD_IMG} alt="Protein Meal" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-1000 ease-out group-hover:scale-110" />
+              <Image src={FOOD_IMG} alt="Protein Meal" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover transition-transform duration-1000 ease-out group-hover:scale-110" quality={80} />
               <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent pointer-events-none" />
               <div className="absolute bottom-5 left-5">
                 <p className="text-[10px] md:text-xs uppercase tracking-[0.25em] text-accent-lime mb-1">Fresh in-house</p>
@@ -170,7 +171,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* GALLERY - MOVED TO VERY BOTTOM */}
+      {/* GALLERY */}
       <GallerySection />
     </main>
   );

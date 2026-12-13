@@ -4,6 +4,7 @@ import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import OrderForm from "./order-form";
+import { motion } from "framer-motion";
 
 type Variant = { id: string; name: string; priceCents: number };
 type Item = { id: string; name: string; description: string; priceCents: number; categoryId: string | null; imageUrl: string | null; variants: Variant[] };
@@ -13,7 +14,9 @@ export default function CafePageClient({ initialItems, categories }: { initialIt
   const [cart, setCart] = useState<Record<string, { item: Item; variant?: Variant; quantity: number }>>({});
 
   function updateQty(item: Item, variant: Variant | undefined, delta: number) {
+    // Unique key: if it has a variant, combine item ID and variant ID
     const key = variant ? `${item.id}-${variant.id}` : item.id;
+    
     setCart(prev => {
       const curr = prev[key] || { item, variant, quantity: 0 };
       const newQty = Math.max(0, curr.quantity + delta);
@@ -47,6 +50,7 @@ export default function CafePageClient({ initialItems, categories }: { initialIt
     <main className="min-h-screen bg-background text-foreground pb-32">
       <div className="grain-overlay" aria-hidden />
 
+      {/* Zavian's Kitchen Brand Header */}
       <section className="relative pt-12 pb-8 md:pt-16 md:pb-12 bg-[#0a0a0a] overflow-hidden border-b border-[#d4af37]/20">
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-[#d4af37] via-transparent to-transparent pointer-events-none" />
         <div className="relative max-w-6xl mx-auto px-4 md:px-14 flex flex-col md:flex-row items-center md:items-end justify-between gap-8 md:gap-4">
@@ -100,10 +104,16 @@ export default function CafePageClient({ initialItems, categories }: { initialIt
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
                 {cat.items.map((item) => (
-                  <article key={item.id} className="rounded-2xl border border-border-subtle bg-background-elevated overflow-hidden hover:border-accent-lime/50 transition-colors h-full flex flex-col">
+                  <motion.article 
+                    key={item.id} 
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="rounded-2xl border border-border-subtle bg-background-elevated overflow-hidden hover:border-accent-lime/50 transition-colors h-full flex flex-col"
+                  >
                     {item.imageUrl && (
                       <div className="relative aspect-[16/10] w-full shrink-0">
-                        <Image src={item.imageUrl} alt={item.name} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+                        <Image src={item.imageUrl} alt={item.name} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" quality={80} />
                       </div>
                     )}
                     <div className="p-5 md:p-6 flex-1 flex flex-col">
@@ -144,7 +154,7 @@ export default function CafePageClient({ initialItems, categories }: { initialIt
                         )}
                       </div>
                     </div>
-                  </article>
+                  </motion.article>
                 ))}
               </div>
             </section>
@@ -158,10 +168,16 @@ export default function CafePageClient({ initialItems, categories }: { initialIt
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5">
                 {uncategorized.map((item) => (
-                  <article key={item.id} className="rounded-2xl border border-border-subtle bg-background-elevated overflow-hidden hover:border-accent-lime/50 transition-colors h-full flex flex-col">
+                  <motion.article 
+                    key={item.id} 
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="rounded-2xl border border-border-subtle bg-background-elevated overflow-hidden hover:border-accent-lime/50 transition-colors h-full flex flex-col"
+                  >
                     {item.imageUrl && (
                       <div className="relative aspect-[16/10] w-full shrink-0">
-                        <Image src={item.imageUrl} alt={item.name} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+                        <Image src={item.imageUrl} alt={item.name} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" quality={80} />
                       </div>
                     )}
                     <div className="p-5 md:p-6 flex-1 flex flex-col">
@@ -202,7 +218,7 @@ export default function CafePageClient({ initialItems, categories }: { initialIt
                         )}
                       </div>
                     </div>
-                  </article>
+                  </motion.article>
                 ))}
               </div>
             </section>
