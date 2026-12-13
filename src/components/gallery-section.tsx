@@ -2,16 +2,34 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
+
+type GalleryItem = {
+  id: string;
+  imageUrl: string;
+  altText: string;
+};
 
 export default function GallerySection() {
-  const images = [
-    "/images/gym-interior.png",
-    "/images/turf.png",
-    "/images/personal-training.png",
-    "/images/cafe-interior.png",
-    "/images/protein-food.png",
-    "/images/service-crossfit.png",
-  ];
+  const [images, setImages] = useState<GalleryItem[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Fetch real images from your API/Database
+    fetch("/api/gallery")
+      .then((res) => res.json())
+      .then((data) => {
+        setImages(data);
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.error("Failed to load gallery", err);
+        setLoading(false);
+      });
+  }, []);
+
+  if (loading) return <div className="py-20 text-center text-foreground-muted">Loading gallery...</div>;
+  if (images.length === 0) return null;
 
   return (
     <section className="px-4 md:px-14 py-16 md:py-32 bg-background-elevated">
@@ -27,9 +45,9 @@ export default function GallerySection() {
         </motion.div>
         
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
-          {images.map((src, i) => (
+          {images.map((img, i) => (
             <motion.div
-              key={i}
+              key={img.id}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -37,8 +55,8 @@ export default function GallerySection() {
               className="relative aspect-square rounded-2xl overflow-hidden group border border-border-subtle"
             >
               <Image 
-                src={src} 
-                alt="Fitness Jungle Gallery" 
+                src={img.imageUrl} 
+                alt={img.altText || "Fitness Jungle"} 
                 fill 
                 sizes="(max-width: 768px) 50vw, 33vw" 
                 className="object-cover transition-transform duration-700 group-hover:scale-110" 
