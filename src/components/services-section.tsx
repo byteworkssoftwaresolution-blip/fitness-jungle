@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 
 type Service = {
@@ -22,10 +22,7 @@ export default function ServicesSection() {
         setServices(data);
         setLoading(false);
       })
-      .catch((err) => {
-        console.error("Failed to load services", err);
-        setLoading(false);
-      });
+      .catch(() => setLoading(false));
   }, []);
 
   if (loading) return <div className="py-20 text-center text-foreground-muted">Loading services...</div>;
