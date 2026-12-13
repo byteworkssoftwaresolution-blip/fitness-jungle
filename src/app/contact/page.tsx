@@ -31,7 +31,6 @@ export default async function ContactPage() {
           </h1>
         </Reveal>
 
-        {/* ... rest of the contact page code remains the same ... */}
         <div className="grid md:grid-cols-2 gap-12 mt-16">
           <Reveal variant="left" delay={200}>
             <div className="space-y-8">
@@ -57,7 +56,12 @@ export default async function ContactPage() {
                 <div className="text-foreground-muted space-y-2 whitespace-pre-wrap">
                   {s?.contactInfo ? s.contactInfo : (
                     <>
-                      <p>{s?.phone ?? "+91 98765 43210"}</p>
+                      <p>{s?.phone || "+91 8950081878"}</p>
+                      <p className="mt-2">
+                        <a href="https://wa.me/918950081878" target="_blank" className="text-accent-lime hover:text-accent-lime-soft transition">
+                          Message on WhatsApp →
+                        </a>
+                      </p>
                     </>
                   )}
                 </div>
