@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import Link from "next/link";
@@ -17,18 +17,29 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const router = useRouter();
   const pathname = usePathname();
   const { data: session, isPending } = authClient.useSession();
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    if (!isPending && !session?.user) {
-      router.push("/login?next=/admin");
-    }
-    if (!isPending && session?.user && session.user.email !== process.env.NEXT_PUBLIC_ADMIN_EMAIL) {
-      router.push("/"); // Kick out non-admins
-    }
-  }, [session, isPending, router]);
+    setMounted(true);
+  }, []);
 
-  if (isPending) return <div className="min-h-screen flex items-center justify-center">Checking auth...</div>;
-  if (!session?.user) return null;
+  useEffect(() => {
+    if (!mounted || isPending) return;
+
+    if (!session?.user) {
+      router.push("/login?next=/admin");
+      return;
+    }
+
+    if (session.user.email !== process.env.NEXT_PUBLIC_ADMIN_EMAIL) {
+      router.push("/");
+    }
+  }, [session, isPending, router, mounted]);
+
+  // Show a loading screen while checking auth to prevent the instant redirect
+  if (!mounted || isPending || !session?.user) {
+    return <div className="min-h-screen flex items-center justify-center">Checking admin access...</div>;
+  }
 
   return (
     <div>
