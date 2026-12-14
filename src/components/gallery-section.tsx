@@ -2,31 +2,20 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
-
-type GalleryItem = {
-  id: string;
-  imageUrl: string;
-  altText: string;
-};
 
 export default function GallerySection() {
-  const [images, setImages] = useState<GalleryItem[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Fetch the real images you uploaded from the database
-    fetch("/api/gallery")
-      .then((res) => res.json())
-      .then((data) => {
-        setImages(data);
-        setLoading(false);
-      })
-      .catch(() => setLoading(false));
-  }, []);
-
-  if (loading) return null;
-  if (images.length === 0) return null;
+  // Fallback images from your public folder
+  const fallbackImages = [
+    "/images/gym-interior.png",
+    "/images/turf.png",
+    "/images/personal-training.png",
+    "/images/cafe-interior.png",
+    "/images/protein-food.png",
+    "/images/service-crossfit.png",
+    "/images/service-hiit.png",
+    "/images/service-yoga.png",
+    "/images/service-zumba.png",
+  ];
 
   return (
     <section className="px-4 md:px-14 py-16 md:py-32 bg-background-elevated">
@@ -42,9 +31,9 @@ export default function GallerySection() {
         </motion.div>
         
         <div className="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
-          {images.map((img, i) => (
+          {fallbackImages.map((src, i) => (
             <motion.div
-              key={img.id}
+              key={i}
               initial={{ opacity: 0, scale: 0.9 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -52,8 +41,8 @@ export default function GallerySection() {
               className="relative aspect-square rounded-2xl overflow-hidden group border border-border-subtle"
             >
               <Image 
-                src={img.imageUrl} 
-                alt={img.altText || "Fitness Jungle"} 
+                src={src} 
+                alt="Fitness Jungle Gallery" 
                 fill 
                 sizes="(max-width: 768px) 50vw, 33vw" 
                 className="object-cover transition-transform duration-700 group-hover:scale-110" 
