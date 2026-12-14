@@ -1,27 +1,19 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
 import Reveal from "@/components/motion/Reveal";
 
-type Service = {
-  id: string;
-  name: string;
-  description: string;
-  imageUrl: string | null;
-};
-
 export default function ServicesSection() {
-  const [services, setServices] = useState<Service[]>([]);
-
-  useEffect(() => {
-    fetch("/api/services")
-      .then((res) => res.json())
-      .then((data) => setServices(data))
-      .catch(() => {});
-  }, []);
-
-  if (services.length === 0) return null;
+  // Your exact AI images from the public folder
+  const services = [
+    { name: "CrossFit", desc: "High-intensity functional movement, every session different.", img: "/images/service-crossfit.png" },
+    { name: "HIIT", desc: "Short, brutal, effective. Conditioning that transfers.", img: "/images/service-hiit.png" },
+    { name: "Personal Training", desc: "Private coaching, programmed for your goals.", img: "/images/personal-training.png" },
+    { name: "Nutrition Consulting", desc: "1:1 plans built around your training and life.", img: "/images/service-nutrition.png" },
+    { name: "Weight Training", desc: "Barbell fundamentals and progressive strength work.", img: "/images/gym-interior.png" },
+    { name: "Yoga", desc: "Mobility, breath, and recovery in a calm studio.", img: "/images/service-yoga.png" },
+    { name: "Zumba", desc: "Dance-based cardio that doesn't feel like cardio.", img: "/images/service-zumba.png" },
+  ];
 
   return (
     <section id="services" className="px-4 md:px-14 py-16 md:py-32 bg-background">
@@ -35,16 +27,21 @@ export default function ServicesSection() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 mt-8 md:mt-16">
           {services.map((s) => (
-            <Reveal key={s.id}>
-              <div className="rounded-2xl border border-border-subtle bg-background-elevated overflow-hidden h-full hover:border-accent-lime/50 transition-colors">
-                {s.imageUrl && (
-                  <div className="relative aspect-[16/10] w-full">
-                    <Image src={s.imageUrl} alt={s.name} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" quality={80} />
-                  </div>
-                )}
+            <Reveal key={s.name}>
+              <div className="rounded-2xl border border-border-subtle bg-background-elevated overflow-hidden h-full hover:border-accent-lime/50 transition-colors group">
+                <div className="relative aspect-[16/10] w-full overflow-hidden">
+                  <Image 
+                    src={s.img} 
+                    alt={s.name} 
+                    fill 
+                    sizes="(max-width: 768px) 100vw, 33vw" 
+                    className="object-cover transition-transform duration-700 group-hover:scale-110" 
+                    quality={80} 
+                  />
+                </div>
                 <div className="p-5 md:p-6">
                   <h3 className="text-lg font-semibold">{s.name}</h3>
-                  <p className="mt-2 text-sm text-foreground-muted">{s.description}</p>
+                  <p className="mt-2 text-sm text-foreground-muted">{s.desc}</p>
                 </div>
               </div>
             </Reveal>
