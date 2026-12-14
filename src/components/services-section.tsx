@@ -4,12 +4,12 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 
 export default function ServicesSection() {
+  // AI GENERATED SERVICE IMAGES ONLY
   const services = [
     { name: "CrossFit", desc: "High-intensity functional movement.", img: "/images/service-crossfit.png" },
     { name: "HIIT", desc: "Short, brutal, effective conditioning.", img: "/images/service-hiit.png" },
     { name: "Personal Training", desc: "Private coaching, programmed for your goals.", img: "/images/personal-training.png" },
     { name: "Nutrition Consulting", desc: "1:1 plans built around your training and life.", img: "/images/service-nutrition.png" },
-    { name: "Weight Training", desc: "Barbell fundamentals and progressive strength work.", img: "/images/gym-interior.png" },
     { name: "Yoga", desc: "Mobility, breath, and recovery in a calm studio.", img: "/images/service-yoga.png" },
     { name: "Zumba", desc: "Dance-based cardio that doesn't feel like cardio.", img: "/images/service-zumba.png" },
   ];
