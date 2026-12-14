@@ -50,7 +50,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="relative border-y border-border-subtle py-3 md:py-6 overflow-hidden bg-background-elevated">
+      {/* GREEN DIVIDING LINE 1 */}
+      <section className="relative border-y border-accent-lime/20 py-3 md:py-6 overflow-hidden bg-background-elevated">
         <div className="marquee">
           {[0, 1].map((k) => (
             <div key={k} className="flex items-center gap-8 md:gap-12 px-4 md:px-6 text-[10px] md:text-sm uppercase tracking-[0.3em] text-foreground-muted whitespace-nowrap">
@@ -128,6 +129,9 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+
+      {/* GREEN DIVIDING LINE 2 */}
+      <div className="border-t border-accent-lime/20 w-full max-w-7xl mx-auto" />
 
       <section id="pricing" className="px-4 md:px-14 py-16 md:py-32 bg-background-elevated">
         <div className="max-w-7xl mx-auto">
