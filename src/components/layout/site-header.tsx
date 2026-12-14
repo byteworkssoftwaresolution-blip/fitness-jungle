@@ -22,16 +22,16 @@ export default function SiteHeader() {
     router.refresh();
   }
 
-  // This ensures instant paint if the session hasn't loaded yet
   if (isPending) return <div className="h-16 md:h-20 bg-background border-b border-border-subtle" />;
 
   return (
     <header className="sticky top-0 z-50 border-b border-border-subtle bg-background/90 backdrop-blur-lg">
       <div className="max-w-7xl mx-auto flex items-center justify-between px-4 md:px-14 h-16 md:h-20">
-        <Link href="/" className="font-display text-lg md:text-2xl font-semibold text-accent-lime">
+        <Link href="/" className="font-display text-xl md:text-2xl font-semibold text-accent-lime">
           Fitness Jungle
         </Link>
 
+        {/* Desktop Menu - Hidden on Mobile */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
           <Link href="/#gym" className="hover:text-accent-lime transition">Gym</Link>
           <Link href="/cafe" className="hover:text-accent-lime transition">Café</Link>
@@ -66,6 +66,7 @@ export default function SiteHeader() {
           )}
         </nav>
 
+        {/* Mobile Menu Button - Shown only on Mobile */}
         <MobileMenu 
           isLoggedIn={isLoggedIn} 
           isAdmin={isAdmin} 

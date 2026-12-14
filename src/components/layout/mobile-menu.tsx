@@ -53,8 +53,6 @@ export default function MobileMenu({
 
       {open && (
         <div className="fixed inset-0 top-[64px] bg-background z-50 md:hidden flex flex-col border-t border-border-subtle h-[calc(100vh-64px)]">
-          
-          {/* Links area - scrollable */}
           <nav className="flex flex-col px-6 py-6 gap-1 overflow-y-auto flex-1">
             {isLoggedIn && (
               <Link href="/membership" onClick={() => setOpen(false)} className="flex items-center gap-3 py-4 text-xl font-medium border-b border-border-subtle hover:text-accent-lime transition">
@@ -70,7 +68,6 @@ export default function MobileMenu({
             )}
           </nav>
 
-          {/* Login / Sign Up buttons fixed at bottom */}
           {!isLoggedIn && (
             <div className="p-6 border-t border-border-subtle bg-background-elevated shrink-0">
               <Link href="/login" onClick={() => setOpen(false)} className="block w-full text-center rounded-full bg-accent-lime text-background font-bold text-lg py-4 mb-3 hover:bg-accent-lime-soft transition">
