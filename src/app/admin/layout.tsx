@@ -9,7 +9,7 @@ const NAV = [
   { href: "/admin", label: "Dashboard" },
   { href: "/admin/plans", label: "Plans" },
   { href: "/admin/services", label: "Services" },
-  { href: "/admin/cafe", label: "Café" },
+  { href: "/admin/cafe", label: "Cafe" },
   { href: "/admin/settings", label: "Settings" },
 ];
 
@@ -17,28 +17,26 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const router = useRouter();
   const pathname = usePathname();
   const { data: session, isPending } = authClient.useSession();
-  const [mounted, setMounted] = useState(false);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
+    setIsClient(true);
   }, []);
 
   useEffect(() => {
-    if (!mounted || isPending) return;
-
-    if (!session?.user) {
-      router.push("/login?next=/admin");
-      return;
+    // Wait for session to load, then check
+    if (!isPending && isClient) {
+      if (!session?.user) {
+        router.push("/login?next=/admin");
+      } else if (session.user.email !== process.env.NEXT_PUBLIC_ADMIN_EMAIL) {
+        router.push("/");
+      }
     }
+  }, [session, isPending, router, isClient]);
 
-    if (session.user.email !== process.env.NEXT_PUBLIC_ADMIN_EMAIL) {
-      router.push("/");
-    }
-  }, [session, isPending, router, mounted]);
-
-  // Show a loading screen while checking auth to prevent the instant redirect
-  if (!mounted || isPending || !session?.user) {
-    return <div className="min-h-screen flex items-center justify-center">Checking admin access...</div>;
+  // Show loading until the browser and session are ready
+  if (!isClient || isPending || !session?.user) {
+    return <div className="min-h-screen flex items-center justify-center bg-background text-foreground">Checking admin access...</div>;
   }
 
   return (
